@@ -18,4 +18,10 @@
 2. Supabase > Authentication > URL Configuration: Site URL을 `https://paullovegod.github.io/LessonManager/`로, Redirect URLs에 `https://paullovegod.github.io/LessonManager/**` 추가. (안 하면 메일 링크가 localhost로 열립니다.)
 3. (선택) Authentication > Email Templates: ‘Magic Link’, ‘Confirm signup’, ‘Reset Password’ 메일 본문에 `{{ .Token }}` 을 넣으면 6자리 코드로도 로그인·확인할 수 있습니다.
 4. (선택) 다른 강사도 가입시키려면 Authentication > SMTP에 메일 서버 연결. 기본 메일 서버는 이 Supabase 조직 구성원 주소로만, 시간당 몇 통만 보냅니다.
-5. (선택) Google 로그인 · 구글 캘린더: Google Cloud에서 OAuth 클라이언트(웹) 만들기 → 승인된 리디렉션 URI `https://bmgeeyjuetgbrlxalzex.supabase.co/auth/v1/callback` → Google Calendar API 사용 설정, 동의 화면에 `.../auth/calendar.events` 범위와 테스트 사용자(본인 Gmail) 추가 → Supabase > Authentication > Sign In / Providers > Google 켜고 클라이언트 ID·비밀 입력.
+5. Google 로그인 (Continue with Google)
+   - Google Cloud Console > Google 인증 플랫폼(OAuth 동의 화면): 외부(External) 앱 만들기, 앱 이름·지원 이메일 입력. 기본 범위(이메일·프로필)만 쓰면 ‘앱 게시’로 누구나 로그인 가능.
+   - 클라이언트 > 클라이언트 만들기 > 웹 애플리케이션
+     - 승인된 자바스크립트 원본: `https://paullovegod.github.io`
+     - 승인된 리디렉션 URI: `https://bmgeeyjuetgbrlxalzex.supabase.co/auth/v1/callback`
+   - Supabase > lesson-manager > Authentication > Sign In / Providers > Google: 켜고 클라이언트 ID·클라이언트 보안 비밀번호 입력 후 저장.
+   - (선택) 구글 캘린더 보내기: Google Calendar API 사용 설정, 데이터 액세스(범위)에 `https://www.googleapis.com/auth/calendar.events` 추가. 이 범위는 Google 검수 전에는 테스트 사용자(대상 > 테스트 사용자에 본인 Gmail)만 쓸 수 있습니다.
